@@ -9,3 +9,20 @@ venv/
 .env
 .idea/
 .vscode/
+
+# Runtime
+backend/maintenance.db
+backend/app/ml/data/*.csv
+backend/app/ml/data/*.txt
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Python
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/

@@ -10,3 +10,5 @@ numpy
 joblib
 xgboost
 scipy
+httpx
+python-dotenv

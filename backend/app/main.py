@@ -9,10 +9,17 @@ from app.ml.inference import (
     get_active_model, compute_statistics, compute_fft,
 )
 from app.ml.fault_classifier import classify_fault, FAULT_LABELS_FR
+from app.chat import router as chat_router
 import asyncio
 import json
 import random
 from datetime import datetime
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 # Initialize DB tables
 Base.metadata.create_all(bind=engine)
@@ -26,6 +33,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(chat_router)
 
 # --- WebSocket Connection Manager ---
 class ConnectionManager:
